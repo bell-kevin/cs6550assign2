@@ -27,9 +27,11 @@
     \item \textbf{Find names of all students who submitted the assignment with title ``Module 2 Assignment: DML Queries and Relational Algebra Expressions'' late.}
     
     \[
-        \pi_{student.name}(\sigma_{assignment.assignment\_title =
-        'Module 2 Assignment: DML Queries and Relational Algebra Expressions' \wedge
-        submission.submission\_date > assignment.due\_date}
+        \pi_{student.name}(
+        \sigma_{\substack{assignment.assignment\_title =
+        \text{``Module 2 Assignment: DML Queries and Relational} \\
+        \text{Algebra Expressions''} \wedge
+        submission.submission\_date > assignment.due\_date}}
         (student \bowtie_{student.ID = submission.student\_id} submission
         \bowtie_{submission.assignment\_id = assignment.assignment\_id} assignment))
     \]
