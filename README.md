@@ -2,26 +2,65 @@
 
 # 
 
---------------------------------------------------------------------------------------------------------------------------
-== We're Using GitHub Under Protest ==
+Module 2 Assignment: DDL Queries and Relational Algebra Expressions
+Due: Tue Jan 20, 2026 11:59pmDue: Tue Jan 20, 2026 11:59pm
+Ungraded, 100 Possible Points100 Points Possible
+Attempt
+In Progress
+NEXT UP: Submit Assignment
+Unlimited Attempts Allowed
+📜 Purpose
 
-This project is currently hosted on GitHub.  This is not ideal; GitHub is a
-proprietary, trade-secret system that is not Free and Open Souce Software
-(FOSS).  We are deeply concerned about using a proprietary system like GitHub
-to develop our FOSS project. I have a [website](https://bellKevin.me) where the
-project contributors are actively discussing how we can move away from GitHub
-in the long term.  We urge you to read about the [Give up GitHub](https://GiveUpGitHub.org) campaign 
-from [the Software Freedom Conservancy](https://sfconservancy.org) to understand some of the reasons why GitHub is not 
-a good place to host FOSS projects.
+Implement DDL Queries
 
-If you are a contributor who personally has already quit using GitHub, please
-email me at **bellKevin@pm.me** for how to send us contributions without
-using GitHub directly.
+Write Relational Algebra Expression
+🏆 Goals
 
-Any use of this project's code by GitHub Copilot, past or present, is done
-without our permission.  We do not consent to GitHub's use of this project's
-code in Copilot.
+    Understand and Practice DDL Implementation
+    Understand and Practice Relational Algebra Expression
 
-![Logo of the GiveUpGitHub campaign](https://sfconservancy.org/img/GiveUpGitHub.png)
+📋 Requirements
+
+Question 1 (Use DDL Query) (70): 
+
+Extend the existing book database to add the assignment table. To create the table, use the ER diagram that you created as part of the previous assignment. 
+
+You will have to create at least an assignment table and a submission table. You may need additional tables based on your ER diagram. 
+
+Use the following domain types:
+
+Assignment Table
+
+assignment id (int), assignment title - string , due date - date time , assignment description - string , Maximum possible points - decimal, and submission type - string. Add appropriate column to add an assignment to a section using the proper foreign key. Use correct update and delete rules. 
+
+Submission Table
+
+ Received grade: decimal, submission date: date time, submission id (PK) int. Add columns to connect submissions with a student, assignment using the appropriate foreign key. Use correct update and delete rules. 
+
+Add the following constraints. 
+
+    The assignment title cannot be empty.
+    The assignment title cannot have more than 200 characters. 
+    The assignment description cannot be empty
+    Maximum possible points are between 0 to 200. 
+    Submission type can be "File Submission"  or "Text Entry"
+    Received grade can only be positive, no negative grading.
+
+ 
+
+Question 2 (30)
+
+Express the following queries in terms of relational algebra expression. You don't need to use any tool. You can write the relational algebra expression on a paper. Take a screenshot and submit it. 
+
+    List name of all the instructors who teaches in department "physics".
+    List title all the courses in "Computer Science" department whose credit hours are less than 4. 
+    For the extended database with assignments and submissions, write a relational algebra expression to find name of all students who submitted the assignment with assignment title "Module 2 Assignment: DML Queries and Relational Algebra Expressions" late. 
+
+📌 Additional Instructions 
+Submissions:
+
+        assignment2_q1.sql that contains your DDL queries to complete question 1. 
+        assignment2_q2.pdf/docx/png/.... that contains relational algebra expression.
+
 
 <p align="right"><a href="#readme-top">back to top</a></p>
