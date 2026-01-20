@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\setlist{nosep}
+
+\title{CS 6550 --- Module 1 Assignment: Database Design}
+\author{Kevin Bell}
+\date{Spring 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Question 1}
+\subsection*{ER Diagram (extended)}
+\begin{center}
+\begin{tikzpicture}[
+    entity/.style={rectangle, draw, rounded corners, align=left, minimum width=3.5cm},
+    weakentity/.style={rectangle, draw, rounded corners, double, align=left, minimum width=3.8cm},
+    relationship/.style={diamond, draw, aspect=2, align=center, inner sep=1pt},
+    ident/.style={diamond, draw, aspect=2, align=center, double, inner sep=1pt},
+    line/.style={-Latex},
+    totalline/.style={-Latex, double}
+]
+
+% Entities
+\node[entity] (section) {\textbf{Section}\\PK (composite):\\course\_id, sec\_id,\\semester, year\\building (SV)\\room\_number (SV)\\time\_slot\_id (SV)};
+
+\node[entity, right=3.8cm of section] (instructor) {\textbf{Instructor}\\PK: ID (SV)\\name (SV)\\dept\_name (SV)};
+
+\node[weakentity, below=2.8cm of section] (assignment) {\textbf{Assignment}\\\underline{partial key: assign\_no (SV)}\\title (SV)\\due\_date (SV)\\description (SV)\\max\_points (SV)\\submission\_type (SV)};
+
+\node[entity, left=3.8cm of assignment] (student) {\textbf{Student}\\PK: ID (SV)\\name (SV)\\dept\_name (SV)};
+
+\node[entity, below=2.8cm of assignment] (submission) {\textbf{Submission}\\PK (composite):\\ID, course\_id, sec\_id,\\semester, year, assign\_no\\submission\_date (SV)\\grade (SV)};
+
+% Relationships
+\node[ident, right=2.4cm of assignment] (hasassign) {Has\\Assignment};
+\node[relationship, above=1.4cm of assignment] (creates) {Creates};
+\node[ident, below left=1.6cm and 1.5cm of assignment] (submits) {Submits};
+\node[ident, below right=1.6cm and 1.5cm of assignment] (assigned) {Assigned\\To};
+
+% Lines and cardinalities
+\draw[line] (section) -- node[above, sloped]{1} (hasassign);
+\draw[totalline] (hasassign) -- node[above, sloped]{N} (assignment);
+
+\draw[line] (instructor) -- node[above, sloped]{1} (creates);
+\draw[line] (creates) -- node[above, sloped]{N} (assignment);
+
+\draw[line] (student) -- node[above, sloped]{1} (submits);
+\draw[totalline] (submits) -- node[above, sloped]{N} (submission);
+\draw[line] (assignment) -- node[above, sloped]{1} (assigned);
+\draw[totalline] (assigned) -- node[above, sloped]{N} (submission);
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.4em}
+\noindent\textbf{Legend:} SV = simple, single-valued attribute. Composite attributes are explicitly labeled (e.g., composite PK). Double lines denote total participation.
+
+\subsection*{Entity/relationship details}
+\begin{itemize}
+    \item \textbf{Section} (strong entity): composite primary key (course\_id, sec\_id, semester, year). Attributes are simple and single-valued (SV).
+    \item \textbf{Instructor} (strong entity): primary key ID, simple single-valued attributes.
+    \item \textbf{Assignment} (weak entity): partial key assign\_no, identified by \emph{HasAssignment} with Section (total participation on Assignment; each assignment belongs to exactly one section). Attributes are simple single-valued. Submission type is single-valued with domain \{file upload, text entry\}.
+    \item \textbf{Student} (strong entity): primary key ID, simple single-valued attributes.
+    \item \textbf{Submission} (associative entity): composite primary key formed from the keys of Student and Assignment (student ID plus the Assignment key). Each submission belongs to exactly one student and one assignment; attributes are simple single-valued: submission\_date, grade.
+    \item \textbf{Creates} relationship: Instructor \textbf{1:N} Assignment. (An instructor can create many assignments; each assignment is created by one instructor.)
+    \item \textbf{HasAssignment} identifying relationship: Section \textbf{1:N} Assignment, with total participation on Assignment.
+    \item \textbf{Submits} identifying relationship: Student \textbf{1:N} Submission, with total participation on Submission.
+    \item \textbf{AssignedTo} identifying relationship: Assignment \textbf{1:N} Submission, with total participation on Submission.
+\end{itemize}
+
+\section*{Question 2}
+\textbf{Section} is in \textbf{1NF} because all attributes are atomic (no repeating groups). It is in \textbf{2NF} because all non-key attributes (building, room\_number, time\_slot\_id) depend on the full composite key (course\_id, sec\_id, semester, year), not on any subset. It is in \textbf{3NF} because there are no transitive dependencies among non-key attributes in the section table (e.g., building/room\_number attributes depend on the key, and time\_slot\_id is just a reference to the time\_slot table). 
+
+\section*{Question 3}
+Given R(A,B,C,D,E,F,G) with key AB and dependencies A$\rightarrow$C, B$\rightarrow$D, E$\rightarrow$G:
+
+\subsection*{2NF analysis}
+R is \textbf{not in 2NF} because C depends on A alone and D depends on B alone, both partial dependencies of the composite key AB.
+
+\subsection*{Decomposition to 2NF}
+\begin{itemize}
+    \item R1(A, C) with key A
+    \item R2(B, D) with key B
+    \item R3(A, B, E, F, G) with key AB
+\end{itemize}
+
+\subsection*{3NF analysis}
+R is \textbf{not in 3NF} because E$\rightarrow$G is a dependency between non-key attributes (transitive dependency via AB$\rightarrow$E$\rightarrow$G).
+
+\subsection*{Decomposition to 3NF}
+\begin{itemize}
+    \item R1(A, C) with key A
+    \item R2(B, D) with key B
+    \item R3(E, G) with key E
+    \item R4(A, B, E, F) with key AB
+\end{itemize}
+
+\end{document}
