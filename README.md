@@ -21,7 +21,7 @@ Write Relational Algebra Expression
 
 📋 Requirements
 
-Question 1 (Use DDL Query) (70): 
+Question 1 (Use DDL Query) (70 points): 
 
 Extend the existing book database to add the assignment table. To create the table, use the ER diagram that you created as part of the previous assignment. 
 
@@ -48,7 +48,7 @@ Add the following constraints.
 
  
 
-Question 2 (30)
+Question 2 (30 points)
 
 Express the following queries in terms of relational algebra expression. You don't need to use any tool. You can write the relational algebra expression on a paper. Take a screenshot and submit it. 
 
