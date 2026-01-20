@@ -31,11 +31,12 @@
             \pi_{student.name}\Big(&
             \sigma_{\substack{
             assignment.assignment\_title =
-            \text{``Module 2 Assignment: DML Queries} \\
-            \text{and Relational Algebra Expressions''} \\
+            \text{``Module 2 Assignment:} \\
+            \text{DML Queries and Relational} \\
+            \text{Algebra Expressions''} \\
             \wedge\ submission.submission\_date > assignment.due\_date}}
-            \Big(
-            student \bowtie_{student.ID = submission.student\_id} submission \\
+            \Big( \\
+            &\quad student \bowtie_{student.ID = submission.student\_id} submission \\
             &\quad \bowtie_{submission.assignment\_id = assignment.assignment\_id} assignment
             \Big)\Big)
         \end{aligned}
